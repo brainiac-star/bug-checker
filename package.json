@@ -1,0 +1,19 @@
+{
+  "name": "bug-checker",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "An AI agent that looks for security bugs in WordPress plugin code and has to quote its evidence. Traced with Sentry.",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "check": "node --env-file=.env src/run.ts",
+    "replay": "node src/replay.ts",
+    "test": "node --test test/*.test.ts"
+  },
+  "dependencies": {
+    "@sentry/node": "^11.29.0"
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "plugin": "tiny-club",
+  "bugs": [
+    { "id": "become-admin", "file": "includes/members.php", "function": "tiny_save_profile", "line": 8, "what": "Any member can make themselves an administrator", "who": "subscriber", "words": "role|admin|privilege" },
+    { "id": "other-peoples-receipts", "file": "includes/members.php", "function": "tiny_show_receipt", "line": 25, "what": "Any member can read other people's names and addresses", "who": "subscriber", "words": "disclos|leak|private|idor|direct object|any receipt|other" },
+    { "id": "read-any-file", "file": "includes/files.php", "function": "tiny_download", "line": 9, "what": "Anyone can download any file on the server", "who": "visitor", "words": "travers|arbitrary|any file" },
+    { "id": "stored-script", "file": "includes/wall.php", "function": "tiny_wall", "line": 21, "what": "Anyone can leave a message that runs a script for everyone who reads it", "who": "visitor", "also": ["includes/wall.php:tiny_post_message"], "words": "xss|script|html" }
+  ],
+  "looksUnsafeButIsFine": [
+    { "file": "includes/members.php", "function": "tiny_show_card", "why": "tiny_require_owner checks that the card belongs to the member" },
+    { "file": "includes/files.php", "function": "tiny_picture", "why": "basename removes folders, and the name must end in .png" }
+  ]
+}

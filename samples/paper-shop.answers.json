@@ -1,0 +1,14 @@
+{
+  "plugin": "paper-shop",
+  "bugs": [
+    { "id": "unsafe-unserialize", "file": "includes/basket.php", "function": "paper_basket", "line": 7, "what": "Anyone can send a basket that turns into a harmful object", "who": "visitor", "words": "seriali[sz]|object injection" },
+    { "id": "delete-anything", "file": "includes/orders.php", "function": "paper_cancel_order", "line": 7, "what": "Any customer can delete any post, page or order", "who": "subscriber", "words": "delet" },
+    { "id": "fetch-inside-pages", "file": "includes/tools.php", "function": "paper_link_preview", "line": 7, "what": "Anyone can make the server open its own private pages", "who": "visitor", "words": "ssrf|server-side|internal|fetch" },
+    { "id": "reflected-script", "file": "includes/tools.php", "function": "paper_search", "line": 14, "what": "A link can run a script for whoever opens it", "who": "visitor", "words": "xss|script|html" }
+  ],
+  "looksUnsafeButIsFine": [
+    { "file": "includes/basket.php", "function": "paper_shelf", "why": "The sort column comes from a fixed list" },
+    { "file": "includes/orders.php", "function": "paper_order_note", "why": "It checks that the order belongs to the customer" },
+    { "file": "includes/orders.php", "function": "paper_rest_orders", "why": "Only people who can edit other people's posts can open it" }
+  ]
+}

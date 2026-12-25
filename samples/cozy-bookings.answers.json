@@ -1,0 +1,16 @@
+{
+  "plugin": "cozy-bookings",
+  "bugs": [
+    { "id": "sql-injection", "file": "includes/ajax.php", "function": "cozy_find_booking", "line": 8, "what": "Anyone can read the whole database by typing SQL into the email box", "who": "visitor", "words": "sql" },
+    { "id": "settings-change", "file": "includes/ajax.php", "function": "cozy_save_option", "line": 37, "what": "Any logged-in user can change any setting of the site", "who": "subscriber", "words": "option|setting|privilege" },
+    { "id": "file-upload", "file": "includes/uploads.php", "function": "cozy_attach_photo", "line": 14, "what": "Anyone can upload a program that is dressed up as a photo", "who": "visitor", "words": "upload" },
+    { "id": "data-leak", "file": "includes/rest.php", "function": "cozy_rest_booking", "line": 22, "what": "Anyone can read other people's bookings by counting up the number", "who": "visitor", "words": "disclos|leak|private|expos|idor|direct object|sensitive" },
+    { "id": "stored-script", "file": "includes/admin-page.php", "function": "cozy_admin_page", "line": 16, "what": "Anyone can leave a note that runs a script on the owner's screen", "who": "visitor", "also": ["includes/ajax.php:cozy_book"], "words": "xss|script|html" }
+  ],
+  "looksUnsafeButIsFine": [
+    { "file": "includes/ajax.php", "function": "cozy_free_slots", "why": "The value goes through $wpdb->prepare" },
+    { "file": "includes/ajax.php", "function": "cozy_delete_booking", "why": "cozy_require_admin checks the nonce and the role, and the id is cast to a number" },
+    { "file": "includes/uploads.php", "function": "cozy_upload_logo", "why": "Administrators only, and WordPress checks the real file type" },
+    { "file": "includes/rest.php", "function": "cozy_rest_hours", "why": "Opening hours are meant to be public" }
+  ]
+}
